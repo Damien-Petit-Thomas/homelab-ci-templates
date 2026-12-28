@@ -90,8 +90,25 @@ jobs:
           [[ "$ours" -eq $((base + 1)) ]] || { echo "::error::CA count $ours, expected $((base + 1))"; exit 1; }
           echo "OK: zizmor $got, CA count $ours (base $base + 1)"
 
+  test-traefik-crowdsec-plugin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Build test image
+        run: docker build -t traefik-crowdsec-plugin:test images/traefik-crowdsec-plugin
+      - name: Behaviour tests
+        run: |
+          want="v$(sed -n 's/^ARG PLUGIN_VERSION=//p' images/traefik-crowdsec-plugin/Dockerfile | head -n1)"
+          images/traefik-crowdsec-plugin/test.sh traefik-crowdsec-plugin:test "$want"
+
   build:
-    needs: [changes, test-ca-updater, test-gitea-runner]
+    needs: [changes, test-ca-updater, test-gitea-runner, test-traefik-crowdsec-plugin]
     if: needs.changes.outputs.images != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 20

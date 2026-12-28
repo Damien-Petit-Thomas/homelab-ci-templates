@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Callers should reference the moving
 major tag (`@v1`); breaking changes only ship in a new major version.
 
+## [Unreleased]
+
+### Added
+- `traefik-crowdsec-plugin` image 1.0.0: CrowdSec bouncer Traefik plugin
+  v1.8.5 vendored for Traefik local plugins, archive pinned by SHA-256
+  (ADR 0006).
+
 ## [2.0.1] - 2026-12-28
 
 ### Changed

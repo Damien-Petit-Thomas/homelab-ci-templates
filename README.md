@@ -23,6 +23,7 @@ happening twice.
 - [Reusable workflows reference](docs/reference/workflows.md): inputs of `validate-helm.yml` and `zizmor.yml`
 - [`ca-updater` image](images/ca-updater/README.md): variables, outputs, exit codes
 - [`gitea-runner` image](images/gitea-runner/README.md): contents and version alignment
+- [`traefik-crowdsec-plugin` image](images/traefik-crowdsec-plugin/README.md): vendored CrowdSec bouncer for Traefik local plugins
 - [Contributing](CONTRIBUTING.md): workflow, tooling, test policy
 - [Security policy](SECURITY.md): private vulnerability reporting, accepted Scorecard exceptions
 - [Security model](docs/security-model.md): the controls, and how they are enforced
