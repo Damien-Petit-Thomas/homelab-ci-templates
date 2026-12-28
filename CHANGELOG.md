@@ -7,10 +7,13 @@ major tag (`@v1`); breaking changes only ship in a new major version.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-29
+
 ### Added
 - `traefik-crowdsec-plugin` image 1.0.0: CrowdSec bouncer Traefik plugin
   v1.8.5 vendored for Traefik local plugins, archive pinned by SHA-256
-  (ADR 0006).
+  (ADR 0006). The installed tree is world-readable, since Traefik reads it
+  under its own uid.
 
 ## [2.0.1] - 2026-12-28
 
