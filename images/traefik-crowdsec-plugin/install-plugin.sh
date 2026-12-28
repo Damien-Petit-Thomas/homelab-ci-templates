@@ -19,6 +19,8 @@ module="$(sed -n 's/^import: //p' "$manifest")"
 rm -rf "${PLUGINS_DIR:?}/src/$module"
 mkdir -p "$PLUGINS_DIR/src/$(dirname "$module")"
 cp -R "$SOURCE/$module" "$PLUGINS_DIR/src/$module"
+# Traefik reads the plugin under its own uid (65532 in the official image).
+chmod -R a+rX "$PLUGINS_DIR/src"
 [ -f "$PLUGINS_DIR/src/$module/.traefik.yml" ] || fail "copy to $PLUGINS_DIR failed"
 
 echo "install-plugin: $module ($(sed -n 's/.*pluginVersion = "\(v[^"]*\)".*/\1/p' "$SOURCE/$module/version.go")) installed in $PLUGINS_DIR/src"

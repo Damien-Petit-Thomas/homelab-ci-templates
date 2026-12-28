@@ -20,8 +20,10 @@ middleware without downloading anything from the plugin catalog at startup
   the plugins directory is missing or not writable.
 - Runs as uid `10001`, compatible with `readOnlyRootFilesystem: true`.
 - Behaviour tests: `test.sh` (run by CI before every publication).
-- **Updating the plugin**: change `PLUGIN_VERSION` and `PLUGIN_SHA256` in both
-  stages of the `Dockerfile`, then bump `VERSION`.
+- **Permissions**: the installed tree is made world-readable (`a+rX`), since
+  Traefik reads it under its own uid.
+- **Updating the plugin**: change `PLUGIN_VERSION` in both stages of the
+  `Dockerfile` and `PLUGIN_SHA256` in the `fetch` stage, then bump `VERSION`.
 
 Verify provenance before use:
 

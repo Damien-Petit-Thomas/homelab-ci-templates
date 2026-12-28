@@ -36,6 +36,15 @@ dir="$T/rw/src/$MODULE"
 for f in .traefik.yml go.mod bouncer.go vendor; do
   if [[ -e "$dir/$f" ]]; then echo "PASS  present: $f"; else echo "FAIL  missing: $f"; fails=$((fails + 1)); fi
 done
+# Traefik runs under another uid than the init container: an arbitrary uid
+# must traverse the tree and read the plugin files.
+if docker run --rm --read-only --user 65534:65534 -v "$T/rw:/plugins-local:ro" \
+     --entrypoint sh "$IMAGE" -c 'test -x "$1" && test -x "$1/pkg" && test -r "$1/.traefik.yml" && test -r "$1/bouncer.go" && test -r "$1/vendor/modules.txt"' \
+     sh "/plugins-local/src/$MODULE"; then
+  echo "PASS  readable by an arbitrary consumer uid"
+else
+  echo "FAIL  not readable by an arbitrary consumer uid"; fails=$((fails + 1))
+fi
 if find "$dir" -name '*_test.go' | grep -q .; then echo "FAIL  test files shipped"; fails=$((fails + 1)); else echo "PASS  no test files"; fi
 
 [[ "$fails" == 0 ]] || { echo "$fails test(s) failed"; exit 1; }
